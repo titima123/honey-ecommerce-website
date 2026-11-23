@@ -235,7 +235,6 @@ function App() {
     return saved === 'ar' ? 'ar' : 'fr'
   })
   const [menuOpen, setMenuOpen] = useState(false)
-  const [videoUnavailable, setVideoUnavailable] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
   const [selectedDetailsProduct, setSelectedDetailsProduct] = useState<Product | null>(null)
   const [selectedDetailsSize, setSelectedDetailsSize] = useState('')
@@ -503,29 +502,12 @@ function App() {
                 </button>
               </div>
             </div>
-            <div className="grid w-full min-w-0 grid-cols-1 items-stretch gap-4 sm:grid-cols-2">
-              <div className="h-56 overflow-hidden rounded-2xl border border-[#EAE3D5] bg-[#EFE8DA] shadow-md sm:h-64 lg:h-[320px]">
-                <img
-                  src="/images/hero-miel-fruits-secs.jpg"
-                  alt={language === 'ar' ? 'مرطبان عسل مغربي بالمكسرات والفواكه المجففة.' : 'Pot de miel marocain aux fruits secs et fruits séchés.'}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div>
-                {videoUnavailable ? (
-                  <img
-                    src=""
-                  />
-                ) : (
-                  <video
-                    className="h-full w-full object-cover"
-                 
-                     onError={() => setVideoUnavailable(true)}
-                  >
-                    <source src="" type="video/mp4" />
-                  </video>
-                )}
-              </div>
+            <div className="mx-auto w-full max-w-[620px] overflow-hidden rounded-2xl border border-[#EAE3D5] bg-[#EFE8DA] shadow-md">
+              <img
+                src="/images/hero-miel-fruits-secs.jpg"
+                alt={language === 'ar' ? 'مرطبان عسل مغربي بالمكسرات والفواكه المجففة.' : 'Pot de miel marocain aux fruits secs et fruits séchés.'}
+                className="aspect-[16/9] h-56 w-full object-cover sm:h-64 lg:h-[320px]"
+              />
             </div>
           </div>
         </section>
