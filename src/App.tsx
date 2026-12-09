@@ -135,7 +135,8 @@ const translations = {
   fr: {
     languageToggle: 'FR / العربية',
     heroTitle: 'Rahiq — رحيق',
-    heroSubtitle: "Miel, amlou et huile d'olive — le goût authentique du terroir Honey, amlou, and olive oil — the authentic taste of the land",
+    heroEyebrow: 'TRÉSORS NATURELS DU MAROC',
+    heroSubtitle: "Miel, amlou et huile d'olive — le goût authentique du terroir",
     primaryCta: 'Voir les produits',
     secondaryCta: 'Commander',
     productsTitle: 'Produits',
@@ -179,6 +180,7 @@ const translations = {
   ar: {
     languageToggle: 'العربية / FR',
     heroTitle: 'رحيق — Rahiq',
+    heroEyebrow: 'خيرات المغرب الطبيعية',
     heroSubtitle: 'العسل، الأملو، وزيت الزيتون — نكهات أصيلة من تراث المغرب.',
     primaryCta: 'استكشف المنتجات',
     secondaryCta: 'اطلب الآن',
@@ -401,20 +403,20 @@ function App() {
         ))}
       </div>
       <div className="relative z-10 min-h-screen">
-      <header className="sticky top-0 z-50 border-b border-[#EAE3D5] bg-[#FAF7F2]/90 backdrop-blur-sm">
-        <nav className="mx-auto flex max-w-[900px] items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4 sm:py-4 lg:px-0">
+      <header className="sticky top-0 z-50 border-b border-[#EAE3D5] bg-[#FFFBF5]/95 backdrop-blur-sm">
+        <nav className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:py-4 lg:px-8">
           <a href="#top" className="flex shrink-0 items-center gap-2">
             <img
               src="/images/rahiq-logo.png"
               alt="Logo Rahiq — رحيق"
-              className="h-9 w-9 rounded-lg object-cover shadow-sm sm:h-11 sm:w-11"
+              className="h-9 w-9 rounded-full object-cover shadow-sm sm:h-11 sm:w-11"
             />
             <div className="whitespace-nowrap font-serif text-lg tracking-tight text-[#2C221E] sm:text-xl">
-              Rahiq <span lang="ar" dir="rtl">رحيق</span>
+              Rahiq <span aria-hidden="true">—</span> <span lang="ar" dir="rtl">رحيق</span>
             </div>
           </a>
 
-          <div className="hidden items-center gap-7 text-[11px] font-medium text-[#6E655F] md:flex">
+          <div className="hidden items-center gap-5 text-xs font-medium text-[#6E655F] lg:gap-8 lg:text-sm md:flex">
             {navItems.map((item) => (
               <a key={item.href} href={item.href} className="transition hover:text-[#2C221E]">
                 {item.label[language]}
@@ -449,7 +451,7 @@ function App() {
               target={WHATSAPP_NUMBER ? '_blank' : undefined}
               rel={WHATSAPP_NUMBER ? 'noreferrer' : undefined}
               aria-label={t.secondaryCta}
-              className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-[#C87D20] px-2.5 py-2 text-[11px] font-semibold text-[#C87D20] transition hover:bg-[#C87D20] hover:text-white sm:px-4"
+              className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-[#C87D20] px-2.5 py-2 text-[11px] font-semibold text-white shadow-sm transition hover:bg-[#B06B18] sm:px-4"
             >
               <ShoppingBag className="h-3.5 w-3.5" />
               <span className="hidden min-[400px]:inline">{t.secondaryCta}</span>
@@ -486,28 +488,48 @@ function App() {
       </header>
 
       <main id="top">
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#FAF7F2] via-[#F7F0E4] to-[#EFE3CE]">
-          <div className="mx-auto grid min-h-[520px] max-w-[1280px] grid-cols-1 items-center gap-9 px-4 py-12 md:min-h-[480px] md:py-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12 lg:px-8">
-            <div className="mx-auto w-full max-w-[460px] text-left text-[#2C221E]" dir={isRTL ? 'rtl' : 'ltr'}>
-              <h1 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">{t.heroTitle}</h1>
-              <p className="mt-4 text-sm text-[#6E655F] md:text-base">{t.heroSubtitle}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
+        <section
+          className="relative flex w-full min-h-[560px] items-center overflow-hidden bg-cover bg-center px-6 py-16 text-white sm:px-10 md:aspect-[16/9] md:min-h-[560px] md:max-h-[780px] md:px-14 md:py-20 lg:px-20"
+          style={{
+            backgroundImage:
+              "linear-gradient(90deg, rgb(32 19 11 / 88%) 0%, rgb(32 19 11 / 76%) 30%, rgb(32 19 11 / 40%) 56%, rgb(32 19 11 / 10%) 100%), url('/hero-moroccan.jpg')",
+          }}
+        >
+          <div className="mx-auto w-full max-w-[1440px]" dir={isRTL ? 'rtl' : 'ltr'}>
+            <div className="max-w-xl text-start">
+              <p className="mb-5 text-[10px] font-semibold tracking-[0.3em] text-[#F0C77C] sm:text-xs">
+                {t.heroEyebrow}
+              </p>
+              <h1 className="font-serif text-5xl font-medium leading-[0.98] tracking-tight text-[#FFF9EF] sm:text-6xl md:text-7xl lg:text-8xl">
+                {t.heroTitle}
+              </h1>
+              <p className="mt-6 max-w-lg text-sm leading-7 text-[#FFF9EF]/90 sm:text-base sm:leading-8 md:text-lg">
+                {t.heroSubtitle}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
                 <button
                   type="button"
                   onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#C87D20] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#B06B18]"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#D99A3D] px-6 py-3 text-sm font-semibold text-[#24170E] shadow-lg shadow-black/20 transition hover:bg-[#E9B45C]"
                 >
                   {t.primaryCta}
                   <ArrowRight className="h-4 w-4" />
                 </button>
+                <a
+                  href={WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : '#products'}
+                  onClick={(event) => {
+                    if (!WHATSAPP_NUMBER) {
+                      event.preventDefault()
+                      setOrderNotice(t.noticeWhatsapp)
+                    }
+                  }}
+                  target={WHATSAPP_NUMBER ? '_blank' : undefined}
+                  rel={WHATSAPP_NUMBER ? 'noreferrer' : undefined}
+                  className="inline-flex min-h-12 items-center rounded-full border border-white/45 px-6 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
+                >
+                  {t.secondaryCta}
+                </a>
               </div>
-            </div>
-            <div className="mx-auto w-full max-w-[620px] overflow-hidden rounded-2xl border border-[#EAE3D5] bg-[#EFE8DA] shadow-md">
-              <img
-                src="/images/hero-miel-fruits-secs.jpg"
-                alt={language === 'ar' ? 'مرطبان عسل مغربي بالمكسرات والفواكه المجففة.' : 'Pot de miel marocain aux fruits secs et fruits séchés.'}
-                className="aspect-[16/9] h-56 w-full object-cover sm:h-64 lg:h-[320px]"
-              />
             </div>
           </div>
         </section>
